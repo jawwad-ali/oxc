@@ -67,7 +67,7 @@ impl<'de> Deserialize<'de> for RulesCustomization {
     }
 }
 
-#[derive(Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[derive(Debug, Serialize, Deserialize, PartialEq, Eq, Clone)]
 #[serde(rename_all = "camelCase")]
 pub enum RuleCustomizationSeverity {
     Error,
