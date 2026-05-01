@@ -154,32 +154,41 @@ impl Rule for NoUnreachable {
                 _ => Control::Continue,
             });
         }
+        let mut reported = vec![false; nodes.len()];
+
         for node in ctx.nodes() {
-            // exit early if we are not visiting a statement.
-            if !node.kind().is_statement() {
+            let node_id = node.id();
+            let kind = node.kind();
+
+            if !kind.is_statement()
+                || should_skip_unreachable_statement(kind)
+                || !unreachables[nodes.cfg_id(node_id).index()]
+            {
                 continue;
             }
 
-            // exit early if it is an empty statement.
-            if matches!(node.kind(), AstKind::EmptyStatement(_)) {
+            debug_assert!(
+                nodes.ancestor_ids(node_id).all(|ancestor_id| ancestor_id < node_id),
+                "ancestor nodes must be assigned lower NodeIds than descendants"
+            );
+
+            if nodes.ancestor_ids(node_id).any(|ancestor_id| reported[ancestor_id.index()]) {
                 continue;
             }
 
-            if matches!(
-                node.kind(),
-                AstKind::VariableDeclaration(decl)
-                    if matches!(decl.kind, VariableDeclarationKind::Var) && !decl.has_init()
-            ) {
-                // Skip `var` declarations without any initialization,
-                // These work because of the JavaScript hoisting rules.
-                continue;
-            }
-
-            if unreachables[ctx.nodes().cfg_id(node.id()).index()] {
-                ctx.diagnostic(no_unreachable_diagnostic(node.kind().span()));
-            }
+            reported[node_id.index()] = true;
+            ctx.diagnostic(no_unreachable_diagnostic(node.kind().span()));
         }
     }
+}
+
+fn should_skip_unreachable_statement(kind: AstKind<'_>) -> bool {
+    matches!(kind, AstKind::EmptyStatement(_))
+        || matches!(
+            kind,
+            AstKind::VariableDeclaration(decl)
+                if matches!(decl.kind, VariableDeclarationKind::Var) && !decl.has_init()
+        )
 }
 
 #[test]
@@ -354,6 +363,20 @@ fn test() {
         "function foo() { var x = 1; while (true) { } x = 2; }",
         //[{ messageId: "unreachableCode", type: "ExpressionStatement" }]
         "function foo() { var x = 1; do { } while (true); x = 2; }",
+        "
+        function foo() {
+            return;
+
+            if (Math.random() > 0.5) {
+                if (Math.random() > 0.5) {
+                    console.log('test');
+                }
+            } else {
+                console.log('test');
+
+            }
+        }
+        ",
     ];
 
     Tester::new(NoUnreachable::NAME, NoUnreachable::PLUGIN, pass, fail).test_and_snapshot();
