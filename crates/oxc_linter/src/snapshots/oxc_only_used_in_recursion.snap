@@ -1,6 +1,5 @@
 ---
 source: crates/oxc_linter/src/tester.rs
-assertion_line: 526
 ---
 
   ⚠ oxc(only-used-in-recursion): Parameter `arg0` is only used in recursive calls

@@ -1,6 +1,5 @@
 ---
 source: crates/oxc_linter/src/tester.rs
-assertion_line: 526
 ---
 
   ⚠ oxc(no-async-endpoint-handlers): Express endpoint handler for `/` should not be `async`.
