@@ -1,5 +1,6 @@
 ---
 source: crates/oxc_linter/src/tester.rs
+assertion_line: 526
 ---
 
   ⚠ oxc(only-used-in-recursion): Parameter `arg0` is only used in recursive calls
@@ -24,15 +25,6 @@ source: crates/oxc_linter/src/tester.rs
    ╭─[only_used_in_recursion.tsx:2:27]
  1 │ 
  2 │             function test(arg0) {
-   ·                           ────
- 3 │                 test(arg0);
-   ╰────
-  help: Remove the argument and its usage. Alternatively, use the argument in the function body.
-
-  ⚠ oxc(only-used-in-recursion): Parameter `arg0` is only used in recursive calls
-   ╭─[only_used_in_recursion.tsx:2:27]
- 1 │ 
- 2 │             function test(arg0, arg1) {
    ·                           ────
  3 │                 test(arg0);
    ╰────

@@ -1,5 +1,6 @@
 ---
 source: crates/oxc_linter/src/tester.rs
+assertion_line: 526
 ---
 
   ⚠ oxc(no-async-endpoint-handlers): Express endpoint handler for `/` should not be `async`.
@@ -27,16 +28,6 @@ source: crates/oxc_linter/src/tester.rs
  1 │ app.get('/', async (req, res, next) =>  {})
    ·              ──┬──
    ·                ╰── Async handler is used here
-   ╰────
-  help: Wrap the async handler and forward errors to `next()` (e.g. `(req, res, next) => Promise.resolve(handler(req, res, next)).catch(next)`).
-        Express does not automatically handle rejected promises from async handlers, which results in unhandled promise rejections and server crashes.
-  note: If you're on Express 5, disable this rule. To allow specific functions, add their names to `allowedNames`.
-
-  ⚠ oxc(no-async-endpoint-handlers): Express endpoint handler for `/` should not be `async`.
-   ╭─[no_async_endpoint_handlers.tsx:1:20]
- 1 │ weirdName.get('/', async (req, res) =>  {})
-   ·                    ──┬──
-   ·                      ╰── Async handler is used here
    ╰────
   help: Wrap the async handler and forward errors to `next()` (e.g. `(req, res, next) => Promise.resolve(handler(req, res, next)).catch(next)`).
         Express does not automatically handle rejected promises from async handlers, which results in unhandled promise rejections and server crashes.

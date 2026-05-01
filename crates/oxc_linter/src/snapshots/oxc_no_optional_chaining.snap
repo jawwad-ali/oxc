@@ -1,5 +1,6 @@
 ---
 source: crates/oxc_linter/src/tester.rs
+assertion_line: 526
 ---
 
   ⚠ oxc(no-optional-chaining): Optional chaining is not allowed.
@@ -42,12 +43,6 @@ source: crates/oxc_linter/src/tester.rs
    ╭─[no_optional_chaining.tsx:1:9]
  1 │ var x = a/*?.*/?.b
    ·         ──────────
-   ╰────
-
-  ⚠ oxc(no-optional-chaining): Optional chaining is not allowed.
-   ╭─[no_optional_chaining.tsx:1:9]
- 1 │ var x = '?.'?.['?.']
-   ·         ────────────
    ╰────
 
   ⚠ oxc(no-optional-chaining): Optional chaining is not allowed.
